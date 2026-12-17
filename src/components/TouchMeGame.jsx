@@ -104,7 +104,7 @@ export function TouchMeGame() {
           </div>
           <p className="game-status" aria-live="polite">
             {caught
-              ? 'Damn. You’re good at this. 😏'
+              ? 'Damn. You’re good at this. 😉'
               : escapes === MAX_ESCAPES
                 ? 'Okay, okay. I surrender. 🫠'
                 : `${escapes} of ${MAX_ESCAPES} escapes`}
@@ -132,7 +132,7 @@ export function TouchMeGame() {
                   onClick={handleClick}
                   onKeyDown={handleKeyDown}
                 >
-                  Catch me 😏
+                  Catch me 😉
                   <Mic2 size={17} aria-hidden="true" />
                 </button>
               </motion.div>
@@ -150,7 +150,7 @@ export function TouchMeGame() {
                 >
                   <span className="touch-game__reveal-icon"><Sparkles size={24} aria-hidden="true" /></span>
                   <h3>Well… that was hot. 🔥</h3>
-                  <p>Now that’s guest material. 😏</p>
+                  <p>Now that’s guest material. 😉</p>
                   <button className="button button--quiet" type="button" onClick={resetGame}>
                     <RotateCcw size={16} aria-hidden="true" />
                     again? 😈

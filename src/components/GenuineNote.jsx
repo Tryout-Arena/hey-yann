@@ -30,7 +30,7 @@ export function GenuineNote() {
           <p className="genuine-card__body">
             Funny, gorgeous and interesting. I’d like to know you off-screen.
           </p>
-          <p className="genuine-card__signature">— Mahak 😏</p>
+          <p className="genuine-card__signature">— Mahak 😉</p>
         </motion.article>
         <div className="yann-portraits" aria-label="Two more moments">
           {extraPhotos.map((photo) => (

@@ -13,7 +13,7 @@ export function Classified() {
         <SectionHeading
           id="classified-title"
           eyebrow="classified 🗝️"
-          title="Three questions. 😏"
+          title="Three questions. 😉"
           align="center"
         />
 

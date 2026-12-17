@@ -19,7 +19,7 @@ export function FinalCard() {
             <Heart size={17} fill="currentColor" />
             <span />
           </div>
-          <p className="final-card__for">If you smiled, I win. 😏</p>
+          <p className="final-card__for">If you smiled, I win. 😉</p>
           <p className="final-card__made-with">
             <Code2 size={17} aria-hidden="true" />
             Made with code & a little charm — Mahak.

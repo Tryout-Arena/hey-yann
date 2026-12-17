@@ -112,7 +112,7 @@ export function HangoutInvite() {
       <div className="page-shell invitation-wrap">
         <SectionHeading
           id="invitation-title"
-          eyebrow="the offline demo 😏"
+          eyebrow="the offline demo 😉"
           title="Hamilton soon, Yann? 🔥"
           copy="I showed you my life skill. Your turn to show off yours."
           align="center"

@@ -20,7 +20,7 @@ export function Assessment() {
           />
           <Reveal className="assessment-sticker" delay={0.12}>
             <Sparkles size={17} aria-hidden="true" />
-            <span>guest audition 😏</span>
+            <span>guest audition 😉</span>
           </Reveal>
 
           <Reveal className="style-reference" delay={0.18} as="figure">

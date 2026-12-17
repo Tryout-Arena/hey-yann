@@ -91,7 +91,7 @@ export function Hero() {
           <h1 id="hero-title">
             You own the mic. <em>I write the code.</em>
           </h1>
-          <p className="hero__supporting">Yannka’s Expanded Universe deserves a website. Consider this my audition. 😏</p>
+          <p className="hero__supporting">Yannka’s Expanded Universe deserves a website. Consider this my audition. 😉</p>
           <div className="hero__actions">
             <a className="button button--primary" href="#assessment">
               explore your universe 🎙️

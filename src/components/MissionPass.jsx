@@ -23,7 +23,7 @@ export function MissionPass() {
         <span className="mission-pass__face mission-pass__back" aria-hidden={!flipped}>
           <span className="mission-pass__top"><Code2 size={18} /> SKILL EXCHANGE <Flame size={18} /></span>
           <span className="mission-pass__icon"><Flame size={38} strokeWidth={1.65} /></span>
-          <span className="mission-pass__title">My talent: websites.<br />Yours? Surprise me. 😏</span>
+          <span className="mission-pass__title">My talent: websites.<br />Yours? Surprise me. 😉</span>
           <span className="mission-pass__hint"><ArrowLeftRight size={15} /> tap to flip back</span>
         </span>
       </span>
