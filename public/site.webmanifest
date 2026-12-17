@@ -1,0 +1,17 @@
+{
+  "name": "Yann, I Made This for You",
+  "short_name": "Hey Yann",
+  "description": "A tiny, flirty website Mahak made just for Yann.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff9f0",
+  "theme_color": "#6e2135",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
