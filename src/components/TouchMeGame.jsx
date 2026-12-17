@@ -94,19 +94,19 @@ export function TouchMeGame() {
         <div className="game-copy">
           <SectionHeading
             id="game-title"
-            eyebrow="tiny flirting challenge"
+            eyebrow="tiny flirt challenge 😈"
             title="Catch the rocket, Yann 🚀"
-            copy="Four launch attempts. Let’s see if NASA trained you properly."
+            copy="Four escapes. Show me those reflexes."
           />
           <div className="game-instructions">
-            <span><MousePointer2 size={17} aria-hidden="true" />hover if you’re brave</span>
-            <span><Hand size={17} aria-hidden="true" />tap if you’re quicker</span>
+            <span><MousePointer2 size={17} aria-hidden="true" />hover to tease</span>
+            <span><Hand size={17} aria-hidden="true" />tap to catch</span>
           </div>
           <p className="game-status" aria-live="polite">
             {caught
-              ? 'Mission accomplished. NASA wants your résumé.'
+              ? 'Damn. You’re good at this. 😏'
               : escapes === MAX_ESCAPES
-                ? 'Fuel depleted. The rocket has surrendered.'
+                ? 'Okay, okay. I surrender. 🫠'
                 : `${escapes} of ${MAX_ESCAPES} launch attempts`}
           </p>
         </div>
@@ -132,7 +132,7 @@ export function TouchMeGame() {
                   onClick={handleClick}
                   onKeyDown={handleKeyDown}
                 >
-                  Catch me
+                  Catch me 😏
                   <Rocket size={17} aria-hidden="true" />
                 </button>
               </motion.div>
@@ -149,11 +149,11 @@ export function TouchMeGame() {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span className="touch-game__reveal-icon"><Sparkles size={24} aria-hidden="true" /></span>
-                  <h3>Houston, we have a situation.</h3>
-                  <p>You caught the rocket. Now explain how you managed to distract a guy who writes code for a living.</p>
+                  <h3>Well… that was hot. 🔥</h3>
+                  <p>You’ve got skills. I’m curious what else you’re good at.</p>
                   <button className="button button--quiet" type="button" onClick={resetGame}>
                     <RotateCcw size={16} aria-hidden="true" />
-                    launch again
+                    again? 😈
                   </button>
                 </motion.div>
               )}

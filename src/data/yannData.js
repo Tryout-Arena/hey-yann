@@ -6,40 +6,40 @@ const photo = (number, id, label, note, alt, rotate = 0) => ({
 })
 
 export const heroPhotos = [
-  photo(1, 'care', 'NASA’s prime suspect', 'gravity is struggling', 'Yann posing on a staircase in a black outfit', -4),
-  photo(2, 'softball', 'CEO of main character energy', 'the mirror passed its interview', 'Yann wearing glasses in a white top', 4),
-  photo(3, 'music', 'Canada Dry, Mahak speechless', 'not even the drink can compete', 'Yann playfully posing with ginger ale', 3),
-  photo(7, 'campus', 'The plot twist', 'the universe has excellent taste', 'Yann smiling in a pearl necklace', -3),
+  photo(1, 'care', 'NASA’s most wanted 🔥', 'gravity never stood a chance', 'Yann posing on a staircase in a black outfit', -4),
+  photo(2, 'softball', 'Damn, Yann 😮‍💨', 'my screen needs a moment', 'Yann wearing glasses in a white top', 4),
+  photo(3, 'music', 'Canada Dry, me thirsty 😏', 'the ginger ale is innocent', 'Yann playfully posing with ginger ale', 3),
+  photo(7, 'campus', 'That smile though 😍', 'illegal levels of charm', 'Yann smiling in a pearl necklace', -3),
 ]
-export const featurePhoto = photo(5, 'feature', 'NASA, explain yourself', 'even gravity has favourites', 'Yann posing on a staircase')
+export const featurePhoto = photo(5, 'feature', 'Certified fire 🔥', 'NASA has left the chat', 'Yann posing on a staircase')
 export const extraPhotos = [
-  photo(4, 'extra-1', 'My code stopped compiling', 'apparently even JavaScript gets distracted', 'Yann taking a mirror portrait'),
-  photo(6, 'extra-2', 'The final boss of distractions', 'respectfully, the Wi-Fi lost connection', 'Yann posing in a red outfit'),
+  photo(4, 'extra-1', 'Focus mode: failed 🫠', 'my code wasn’t the problem', 'Yann taking a mirror portrait'),
+  photo(6, 'extra-2', 'Red alert 🚨', 'even my laptop is overheating', 'Yann posing in a red outfit'),
 ]
 
 export const profileCards = [
-  { icon: 'care', title: 'Main character energy', copy: 'Some people enter a room. You make it feel like the season finale.', tone: 'peach', note: 'the camera loves its job' },
-  { icon: 'softball', title: 'The dance floor', copy: 'I can build responsive websites. Keeping up with you on a dance floor might need a software update.', tone: 'lavender', note: 'beta testing required' },
-  { icon: 'music', title: 'Yannka’s Expanded Universe', copy: 'A podcast, a YouTube channel and a universe? You really said the world wasn’t enough.', tone: 'blush', note: 'NASA is taking notes' },
-  { icon: 'location', title: 'The coffee situation', copy: 'I watched your channel and my coffee filed a complaint. Apparently it’s no longer the hottest thing in my morning.', tone: 'cream', note: 'caffeine has competition' },
-  { icon: 'height', title: 'Reality TV expert', copy: 'I have a feeling our first hangout would get renewed for another episode.', tone: 'rose', note: 'no scripted drama, though' },
-  { icon: 'school', title: 'A website for your universe', copy: 'You wanted a website. I wanted an excuse to impress you. Looks like we both have excellent timing.', tone: 'butter', note: 'call it a very unofficial demo' },
+  { icon: 'care', title: 'Dangerously fine 🔥', copy: 'Respectfully, damn.', tone: 'peach', note: 'my professionalism is under review' },
+  { icon: 'softball', title: 'Dance floor trouble 💃', copy: 'I build websites. You might break my rhythm.', tone: 'lavender', note: 'challenge accepted' },
+  { icon: 'music', title: 'Expanded Universe 🎙️', copy: 'Put me on your podcast. I dare you.', tone: 'blush', note: 'unfiltered episode?' },
+  { icon: 'location', title: 'Coffee vs Yann ☕', copy: 'Watched your YouTube. My coffee lost its job.', tone: 'cream', note: 'too hot to compete' },
+  { icon: 'height', title: 'Reality TV material 🍿', copy: 'Our banter deserves its own season.', tone: 'rose', note: 'no scripts, just chemistry' },
+  { icon: 'school', title: 'Skills exchange 😏', copy: 'I showed you what my hands can code. Your turn.', tone: 'butter', note: 'strictly a talent exchange… obviously' },
 ]
 export const assessmentItems = [
-  { label: 'Confidence: off the charts', note: 'Even my CSS couldn’t contain that energy.' },
-  { label: 'Sense of humour: NASA approved', note: 'You laughed at my rocket joke. That’s my favourite launch so far.' },
-  { label: 'Coffee replacement: 100%', note: 'My barista may need a new career.' },
-  { label: 'Creative energy: dangerously good', note: 'An expanded universe deserves more than a landing page.' },
-  { label: 'Final verdict', note: 'I’d trade one perfect line of code for one real conversation with you.' },
+  { label: 'Temperature: unfair 🔥', note: 'My laptop needs a cooling fan.' },
+  { label: 'Confidence: lethal 😮‍💨', note: 'You know exactly what you’re doing.' },
+  { label: 'Humour: dangerously good 😈', note: 'NASA joke passed. That’s chemistry.' },
+  { label: 'Distraction: 100% 🫠', note: 'The browser is innocent. I am not focused.' },
+  { label: 'Verdict: Hamilton soon? 🚀', note: 'This connection deserves an offline demo.' },
 ]
 export const classifiedItems = [
-  'the recipe that could make me forget takeout',
-  'the song that gets you dancing instantly',
-  'whether your podcast accepts suspiciously charming guests',
-  'what makes you laugh until your makeup is at risk',
-  'your ideal reality TV plot twist',
-  'coffee, a walk, or a spontaneous adventure?',
-  'the rest of the universe I’d rather discover through conversation',
+  'Your signature dish 🍝',
+  'Your best dance move 💃',
+  'Your unfiltered podcast questions 🎙️',
+  'What makes you laugh the hardest? 😏',
+  'Your secret favourite talent 👀',
+  'Are we getting coffee or causing trouble? ☕',
+  'What’s your life skill? I just showed you mine.',
 ]
 export const storySections = [
   { id: 'intro', label: 'For you' }, { id: 'the-file', label: 'The Yann file' },
@@ -48,7 +48,7 @@ export const storySections = [
   { id: 'invitation', label: 'Your move' }, { id: 'final-card', label: 'One last thing' },
 ]
 export const inviteChoices = [
-  { id: 'launch', icon: 'launch', label: 'Yes, let’s launch 🚀', heading: 'Houston, we have chemistry.', copy: 'Coffee, good conversations and one developer trying very hard not to blush. Let’s find a time that works.', status: 'Mission accepted. No rocket fuel required.' },
-  { id: 'maybe', icon: 'maybe', label: 'Maybe, convince me ☕', heading: 'A little more evidence?', copy: 'Fair enough. I’m happy to keep talking and let the vibe decide.', status: 'Mission pending. No rush.' },
-  { id: 'decline', icon: 'decline', label: 'Not this time 🤍', heading: 'Absolutely fair.', copy: 'Thanks for checking out my little experiment. Wishing you all the best with your universe.', status: 'Your response is respected.' },
+  { id: 'launch', icon: 'launch', label: 'Hamilton, let’s go 🔥', heading: 'Damn. That’s a good plot twist.', copy: 'You pick the day. I’ll bring the charm.', status: 'Mission approved 🚀', message: 'Alright Mahak, Hamilton it is 😏 Let’s pick a day.' },
+  { id: 'maybe', icon: 'maybe', label: 'Maybe. More rizz first 😏', heading: 'Challenge accepted.', copy: 'Fair. I’m not running out of jokes anytime soon.', status: 'Mission pending ☕', message: 'Not bad, Mahak 😏 Let’s talk a little more first.' },
+  { id: 'decline', icon: 'decline', label: 'Not this time 🤍', heading: 'All good, Yann.', copy: 'Glad I got to show you what I do.', status: 'No pressure. Ever.', message: 'Thanks for the website, Mahak. I’ll pass on meeting up for now.' },
 ]

@@ -1,18 +1,18 @@
 import {
   Code2,
-  HeartHandshake,
+  Flame,
   Coffee,
   Music2,
   Tv,
-  Trophy,
+  Zap,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { profileCards } from '../data/yannData.js'
 import { SectionHeading } from './SectionHeading.jsx'
 
 const cardIcons = {
-  care: HeartHandshake,
-  softball: Trophy,
+  care: Flame,
+  softball: Zap,
   music: Music2,
   location: Coffee,
   height: Tv,
@@ -26,16 +26,16 @@ export function YannFile() {
     <section className="story-section file-section" id="the-file" aria-labelledby="file-title">
       <div className="page-shell">
         <div className="section-heading-wrap">
-          <SectionHeading id="file-title" eyebrow="six very unofficial observations" title="The Yann File" />
-          <p className="handwritten-note">The research was entirely voluntary. The distraction was not.</p>
+          <SectionHeading id="file-title" eyebrow="the evidence 👀" title="The Yann File" />
+          <p className="handwritten-note">I came for the podcast. Stayed for the plot. 😏</p>
         </div>
 
         <div className="quick-facts" aria-label="Your quick facts">
-          <span>creator</span>
+          <span>creator 🎙️</span>
           <i aria-hidden="true" />
-          <span>podcast host</span>
+          <span>unfiltered 🔥</span>
           <i aria-hidden="true" />
-          <span>main character energy</span>
+          <span>main character 👑</span>
         </div>
 
         <div className="file-grid">
@@ -54,7 +54,6 @@ export function YannFile() {
                 <span className="file-card__icon">
                   <Icon size={23} strokeWidth={1.9} aria-hidden="true" />
                 </span>
-                <span className="file-card__number">0{index + 1}</span>
                 <h3>{card.title}</h3>
                 <p>{card.copy}</p>
                 <span className="file-card__note">{card.note}</span>

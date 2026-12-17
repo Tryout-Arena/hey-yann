@@ -13,13 +13,13 @@ export function Assessment() {
         <div className="assessment-intro">
           <SectionHeading
             id="assessment-title"
-            eyebrow="my completely unbiased verdict"
-            title="Yann, even NASA needs a second opinion."
-            copy="My completely fictional, highly biased assessment."
+            eyebrow="scientifically unserious 🧪"
+            title="Damn, Yann. The evidence is in."
+            copy="A very biased review."
           />
           <Reveal className="assessment-sticker" delay={0.12}>
             <Sparkles size={17} aria-hidden="true" />
-            <span>scientifically distracted</span>
+            <span>certified distraction 😏</span>
           </Reveal>
 
           <Reveal className="style-reference" delay={0.18} as="figure">
@@ -35,10 +35,10 @@ export function Assessment() {
                 decoding="async"
                 alt={featurePhoto.alt}
               />
-              <span className="style-reference__badge">mission evidence</span>
+              <span className="style-reference__badge">red alert 🔥</span>
             </div>
             <figcaption>
-              <span>My web browser has never looked this good.</span>
+              <span>My browser needs a cold shower. 😮‍💨</span>
 
             </figcaption>
           </Reveal>

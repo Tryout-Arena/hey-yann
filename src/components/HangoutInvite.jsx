@@ -6,16 +6,17 @@ import {
   Heart,
   MapPin,
   MessageCircle,
-  Send,
   Sparkles,
   Star,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { inviteChoices } from '../data/yannData.js'
+import { whatsappReplyUrl } from '../data/whatsapp.js'
+import { MissionPass } from './MissionPass.jsx'
 import { SectionHeading } from './SectionHeading.jsx'
 
-const STORAGE_KEY = 'hey-yann-choice-v1'
+const STORAGE_KEY = 'hey-yann-whatsapp-choice-v2'
 
 const choiceIcons = {
   launch: Flame,
@@ -50,15 +51,13 @@ const effectPieces = {
 
 function readSavedChoice() {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null')
-    if (!saved || !inviteChoices.some((choice) => choice.id === saved.choiceId)) return null
-    if (typeof saved.submissionId !== 'string' || !Number.isFinite(Date.parse(saved.submittedAt))) return null
-    return saved
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    return inviteChoices.some((choice) => choice.id === saved) ? saved : null
   } catch { return null }
 }
 
 function saveChoice(value) {
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value)) } catch { /* Optional persistence. */ }
+  try { window.localStorage.setItem(STORAGE_KEY, value) } catch { /* Optional persistence. */ }
 }
 
 function ChoiceAnimation({ choiceId }) {
@@ -97,42 +96,13 @@ function ChoiceAnimation({ choiceId }) {
 }
 
 export function HangoutInvite() {
-  const [submission, setSubmission] = useState(readSavedChoice)
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState('')
+  const [selectedChoiceId, setSelectedChoiceId] = useState(readSavedChoice)
   const reduceMotion = useReducedMotion()
-  const selectedChoiceId = submission?.choiceId
   const selectedChoice = useMemo(() => inviteChoices.find((choice) => choice.id === selectedChoiceId) || null, [selectedChoiceId])
 
   const chooseResponse = (choiceId) => {
-    if (sending || submission?.choiceId === choiceId) return
-    const next = { choiceId, submissionId: crypto.randomUUID(), submittedAt: new Date().toISOString(), sent: false }
-    setError('')
-    setSubmission(next)
-    saveChoice(next)
-  }
-
-  const sendResponse = async () => {
-    if (sending || !submission || submission.sent) return
-    setSending(true)
-    setError('')
-    try {
-      const { choiceId, submissionId, submittedAt } = submission
-      const result = await fetch('/api/response', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ choiceId, submissionId, submittedAt, website: '' }),
-      })
-      const body = await result.json()
-      if (!result.ok || !body.ok) throw new Error(body.message || 'Could not send your response.')
-      const next = { ...submission, sent: true }
-      setSubmission(next)
-      saveChoice(next)
-    } catch {
-      setError('Your choice is saved on this device, but it was not delivered. Please retry.')
-    } finally {
-      setSending(false)
-    }
+    setSelectedChoiceId(choiceId)
+    saveChoice(choiceId)
   }
 
   return (
@@ -142,22 +112,24 @@ export function HangoutInvite() {
       <div className="page-shell invitation-wrap">
         <SectionHeading
           id="invitation-title"
-          eyebrow="Houston, we have a question 👀"
-          title="Yann, are we launching this mission?"
-          copy="Coffee, good conversations and probably a few terrible NASA jokes."
+          eyebrow="the offline demo 😏"
+          title="Hamilton soon, Yann? 🔥"
+          copy="I showed you my life skill. Your turn to show off yours."
           align="center"
         />
+
+        <MissionPass />
 
         <div className="invitation-copy">
           <aside className="comfort-note">
             <MapPin size={20} aria-hidden="true" />
             <p>
-              <strong>You choose the pace.</strong> I’ll make the rest feel easy.
+              <strong>Hamilton, whenever you’re free.</strong> No rush. Just good chemistry.
             </p>
           </aside>
           <p className="choice-promise">
             <MessageCircle size={15} aria-hidden="true" />
-            Choose any answer, then send it if you want. Sending emails your selection to Mahak; no identity is collected.
+            Pick an answer, then open WhatsApp to send your reply yourself.
           </p>
         </div>
 
@@ -171,7 +143,6 @@ export function HangoutInvite() {
                 className={`choice-button choice-button--${choice.id} ${selected ? 'choice-button--selected' : ''}`}
                 type="button"
                 aria-pressed={selected}
-                disabled={sending}
                 onClick={() => chooseResponse(choice.id)}
                 whileHover={reduceMotion ? undefined : { y: -5 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.985 }}
@@ -214,15 +185,12 @@ export function HangoutInvite() {
                 <p>{selectedChoice.copy}</p>
                 <p className="delivery-status" role="status">
                   <Sparkles size={16} aria-hidden="true" />
-                  <span>{submission.sent ? 'Response sent to Mahak.' : selectedChoice.status}</span>
+                  <span>{selectedChoice.status}</span>
                 </p>
-                {error && <p className="delivery-status" role="alert">{error}</p>}
-                {!submission.sent && (
-                  <button className="button button--retry" type="button" onClick={sendResponse} disabled={sending}>
-                    <Send size={17} aria-hidden="true" />
-                    {sending ? 'Sending…' : error ? 'Retry sending' : 'Send my response'}
-                  </button>
-                )}
+                <a className="button button--retry button--whatsapp" href={whatsappReplyUrl(selectedChoice.message)} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={17} aria-hidden="true" />
+                  Reply on WhatsApp
+                </a>
               </motion.article>
             )}
           </AnimatePresence>

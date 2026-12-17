@@ -12,24 +12,24 @@ export function FinalCard() {
           <span className="final-card__spark final-card__spark--two" aria-hidden="true">
             <Heart fill="currentColor" />
           </span>
-          <p className="eyebrow">one last transmission…</p>
-          <h2 id="final-title">Every great universe deserves its own website.</h2>
+          <p className="eyebrow">last transmission 💌</p>
+          <h2 id="final-title">Your universe. My excuse to code.</h2>
           <div className="final-card__rule" aria-hidden="true">
             <span />
             <Heart size={17} fill="currentColor" />
             <span />
           </div>
           <p className="final-card__made-with">
-            One unofficial demo, a little bit of curiosity and zero help from NASA.
+            A little code. A lot of rizz.
           </p>
-          <p className="final-card__for">If this made you smile even once, I’m calling the mission a success.</p>
+          <p className="final-card__for">If you smiled, I win. 😏</p>
           <p className="final-card__made-with">
             <Code2 size={17} aria-hidden="true" />
             Made by Mahak with code,
             <Coffee size={17} aria-hidden="true" />
-            caffeine & questionable levels of charm.
+            caffeine & absolutely no chill.
           </p>
-          <p className="final-card__for">To be continued, perhaps. 🤍</p>
+          <p className="final-card__for">Hamilton sequel? To be continued… 🚀</p>
         </Reveal>
 
         <div className="site-footnote">

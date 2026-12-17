@@ -13,7 +13,7 @@ export function GenuineNote() {
       <div className="page-shell genuine-wrap">
         <Reveal className="genuine-kicker">
           <Heart size={16} fill="currentColor" aria-hidden="true" />
-          one soft moment, just for you
+          plot twist 🤍
         </Reveal>
 
         <motion.article
@@ -25,12 +25,12 @@ export function GenuineNote() {
         >
           <Quote className="genuine-card__quote" size={48} strokeWidth={1.2} aria-hidden="true" />
           <Sparkles className="genuine-card__sparkle" size={24} aria-hidden="true" />
-          <p className="eyebrow">okay, no teasing for ten seconds…</p>
-          <h2 id="genuine-title">No rizz for ten seconds.</h2>
+          <p className="eyebrow">no jokes for a second</p>
+          <h2 id="genuine-title">You got my attention.</h2>
           <p className="genuine-card__body">
-            Between the NASA jokes and website talk, you genuinely seem like someone interesting to know. I figured showing you what I can build would be more fun than simply telling you.
+            You’re funny, gorgeous and interesting. I’d rather get to know you off-screen.
           </p>
-          <p className="genuine-card__signature">Ten seconds over. Resume flirting. — Mahak</p>
+          <p className="genuine-card__signature">Okay. Back to flirting. 😏 — Mahak</p>
         </motion.article>
         <div className="yann-portraits" aria-label="Two more moments">
           {extraPhotos.map((photo) => (

@@ -12,9 +12,9 @@ export function Classified() {
       <div className="page-shell">
         <SectionHeading
           id="classified-title"
-          eyebrow="a few answers I’m saving for later…"
-          title="Some things require further investigation."
-          copy="The universe is expanding. So is my list of questions."
+          eyebrow="classified 🗝️"
+          title="The stuff I can’t Google. 😏"
+          copy="In-person research only."
           align="center"
         />
 
@@ -33,7 +33,7 @@ export function Classified() {
                 transition={{ duration: 0.42, delay: index * 0.055 }}
               >
                 <div className="mystery-card__topline">
-                  <span>thing I want to know {String(index + 1).padStart(2, '0')}</span>
+                  <span>classified</span>
                   <LockKeyhole size={17} aria-hidden="true" />
                 </div>
                 <h3>{item}</h3>
@@ -43,14 +43,14 @@ export function Classified() {
                 </div>
                 <p>
                   <Search size={14} aria-hidden="true" />
-                  to be discovered
+                  under investigation
                 </p>
               </motion.article>
             ))}
           </div>
           <div className="classified-board__footer">
             <KeyRound size={18} aria-hidden="true" />
-            <span>unlock method: coffee and a conversation that goes off script</span>
+            <span>unlock in Hamilton 🔓</span>
             <Sparkles size={17} aria-hidden="true" />
           </div>
         </div>
