@@ -1,7 +1,6 @@
 import { Heart, Sparkles, Star } from 'lucide-react'
 import { AmbientDecorations } from './components/AmbientDecorations.jsx'
 import { Hero } from './components/Hero.jsx'
-import { YannFile } from './components/YannFile.jsx'
 import { Assessment } from './components/Assessment.jsx'
 import { Classified } from './components/Classified.jsx'
 import { TouchMeGame } from './components/TouchMeGame.jsx'
@@ -52,7 +51,6 @@ function App() {
       <StoryRail />
       <main id="main-content">
         <Hero />
-        <YannFile />
         <Assessment />
         <Classified />
         <TouchMeGame />

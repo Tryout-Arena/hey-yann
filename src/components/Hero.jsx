@@ -1,17 +1,17 @@
 import {
   ArrowDown,
-  Camera,
   Flame,
   Heart,
   Music2,
   Sparkles,
-  Rocket,
+  Mic2,
 } from 'lucide-react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { heroPhotos } from '../data/yannData.js'
+import { handlePhotoFallback } from '../data/photoFallback.js'
 
 const photoIcons = {
-  care: Rocket,
+  care: Mic2,
   softball: Flame,
   music: Music2,
   campus: Heart,
@@ -53,9 +53,10 @@ function PhotoCard({ photo, index }) {
           alt={photo.alt}
           width="700"
           height="875"
-          loading={index === 0 ? 'eager' : 'lazy'}
-          fetchPriority={index === 0 ? 'high' : 'low'}
-          decoding="async"
+          loading="eager"
+          fetchPriority={index === 0 ? 'high' : 'auto'}
+          decoding="auto"
+          onError={(event) => handlePhotoFallback(event, photo)}
         />
       </div>
       <figcaption>
@@ -85,43 +86,37 @@ export function Hero() {
         >
           <p className="eyebrow hero__eyebrow">
             <Sparkles size={15} strokeWidth={2.2} aria-hidden="true" />
-            hey Yann… damn 😮‍💨
+            hey Yann 🎙️
           </p>
           <h1 id="hero-title">
-            NASA found a rocket. <em>I lost my damn focus.</em>
+            You own the mic. <em>I write the code.</em>
           </h1>
-          <p className="hero__supporting">You asked for my website. I made you one instead. 😏</p>
+          <p className="hero__supporting">Yannka’s Expanded Universe deserves a website. Consider this my audition. 😏</p>
           <div className="hero__actions">
-            <a className="button button--primary" href="#the-file">
-              enter your universe 🚀
+            <a className="button button--primary" href="#assessment">
+              explore your universe 🎙️
               <ArrowDown size={18} strokeWidth={2.2} aria-hidden="true" />
             </a>
             <a className="text-link" href="#invitation">
-              straight to the good part
+              skip to Hamilton
               <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
-          <aside className="privacy-sticker" aria-label="Photo privacy note">
-            <Camera size={18} aria-hidden="true" />
-            <span>
-              <strong>unofficial demo:</strong> 100% code. 0% chill.
-            </span>
-          </aside>
         </motion.div>
 
         <div className="hero__visual" aria-label="Portrait moodboard of Yann">
           <div className="collage-doodle collage-doodle--loop" aria-hidden="true" />
-          <span className="collage-note collage-note--top">Houston, send help 🔥</span>
+          <span className="collage-note collage-note--top">Mic drop 🎙️</span>
           <div className="photo-collage">
             {heroPhotos.map((photo, index) => (
               <PhotoCard key={photo.id} photo={photo} index={index} />
             ))}
           </div>
-          <span className="collage-note collage-note--bottom">RIP my morning coffee ☕</span>
+          <span className="collage-note collage-note--bottom">Coffee’s got competition ☕</span>
         </div>
       </div>
-      <a className="hero__scroll-cue" href="#the-file" aria-label="Keep going through what I made for you">
-        <span>keep scrolling… 😈</span>
+      <a className="hero__scroll-cue" href="#assessment" aria-label="Keep going through what I made for you">
+        <span>keep scrolling…</span>
         <ArrowDown size={18} aria-hidden="true" />
       </a>
     </section>

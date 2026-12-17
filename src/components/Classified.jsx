@@ -1,4 +1,4 @@
-import { KeyRound, LockKeyhole, Search, Sparkles } from 'lucide-react'
+import { KeyRound } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { classifiedItems } from '../data/yannData.js'
 import { SectionHeading } from './SectionHeading.jsx'
@@ -13,8 +13,7 @@ export function Classified() {
         <SectionHeading
           id="classified-title"
           eyebrow="classified 🗝️"
-          title="The stuff I can’t Google. 😏"
-          copy="In-person research only."
+          title="Three questions. 😏"
           align="center"
         />
 
@@ -24,34 +23,21 @@ export function Classified() {
           <div className="classified-grid">
             {classifiedItems.map((item, index) => (
               <motion.article
-                className={`mystery-card ${index === classifiedItems.length - 1 ? 'mystery-card--wide' : ''}`}
+                className="mystery-card"
                 key={item}
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }}
+                initial={reduceMotion ? false : { y: 8 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
                 whileHover={reduceMotion ? undefined : { y: -5, rotate: index % 2 ? 0.5 : -0.5 }}
-                viewport={{ once: true, amount: 0.35 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.42, delay: index * 0.055 }}
               >
-                <div className="mystery-card__topline">
-                  <span>classified</span>
-                  <LockKeyhole size={17} aria-hidden="true" />
-                </div>
                 <h3>{item}</h3>
-                <div className="mystery-card__redaction" aria-hidden="true">
-                  <span />
-                  <span />
-                </div>
-                <p>
-                  <Search size={14} aria-hidden="true" />
-                  under investigation
-                </p>
               </motion.article>
             ))}
           </div>
           <div className="classified-board__footer">
             <KeyRound size={18} aria-hidden="true" />
             <span>unlock in Hamilton 🔓</span>
-            <Sparkles size={17} aria-hidden="true" />
           </div>
         </div>
       </div>

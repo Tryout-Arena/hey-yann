@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { assessmentItems, featurePhoto } from '../data/yannData.js'
 import { SectionHeading } from './SectionHeading.jsx'
 import { Reveal } from './Reveal.jsx'
+import { handlePhotoFallback } from '../data/photoFallback.js'
 
 export function Assessment() {
   const reduceMotion = useReducedMotion()
@@ -13,13 +14,13 @@ export function Assessment() {
         <div className="assessment-intro">
           <SectionHeading
             id="assessment-title"
-            eyebrow="scientifically unserious 🧪"
-            title="Damn, Yann. The evidence is in."
-            copy="A very biased review."
+            eyebrow="the podcast 🎙️"
+            title="Your Expanded Universe."
+            copy="The mic suits you."
           />
           <Reveal className="assessment-sticker" delay={0.12}>
             <Sparkles size={17} aria-hidden="true" />
-            <span>certified distraction 😏</span>
+            <span>guest audition 😏</span>
           </Reveal>
 
           <Reveal className="style-reference" delay={0.18} as="figure">
@@ -30,15 +31,16 @@ export function Assessment() {
                 sizes="(max-width: 900px) 82vw, 340px"
                 width="700"
                 height="1050"
-                loading="lazy"
-                fetchPriority="low"
-                decoding="async"
+                loading="eager"
+                fetchPriority="auto"
+                decoding="auto"
+                onError={(event) => handlePhotoFallback(event, featurePhoto)}
                 alt={featurePhoto.alt}
               />
-              <span className="style-reference__badge">red alert 🔥</span>
+              <span className="style-reference__badge">{featurePhoto.label}</span>
             </div>
             <figcaption>
-              <span>My browser needs a cold shower. 😮‍💨</span>
+              <span>{featurePhoto.note}</span>
 
             </figcaption>
           </Reveal>
@@ -49,10 +51,10 @@ export function Assessment() {
             <motion.article
               className="assessment-card"
               key={item.label}
-              initial={reduceMotion ? false : { opacity: 0, x: 26 }}
+              initial={reduceMotion ? false : { x: 12 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
               whileHover={reduceMotion ? undefined : { x: -5 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="assessment-card__check">

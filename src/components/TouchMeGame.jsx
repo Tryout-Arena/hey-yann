@@ -1,4 +1,4 @@
-import { Hand, Rocket, MousePointer2, RotateCcw, Sparkles } from 'lucide-react'
+import { Hand, Mic2, MousePointer2, RotateCcw, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { SectionHeading } from './SectionHeading.jsx'
@@ -95,8 +95,8 @@ export function TouchMeGame() {
           <SectionHeading
             id="game-title"
             eyebrow="tiny flirt challenge 😈"
-            title="Catch the rocket, Yann 🚀"
-            copy="Four escapes. Show me those reflexes."
+            title="Catch the mic, Yann 🎙️"
+            copy="Four escapes. Your turn."
           />
           <div className="game-instructions">
             <span><MousePointer2 size={17} aria-hidden="true" />hover to tease</span>
@@ -107,13 +107,13 @@ export function TouchMeGame() {
               ? 'Damn. You’re good at this. 😏'
               : escapes === MAX_ESCAPES
                 ? 'Okay, okay. I surrender. 🫠'
-                : `${escapes} of ${MAX_ESCAPES} launch attempts`}
+                : `${escapes} of ${MAX_ESCAPES} escapes`}
           </p>
         </div>
 
         <div className={`touch-game ${caught ? 'touch-game--caught' : ''}`}>
           <div className="touch-game__topbar" aria-hidden="true">
-            <span /><span /><span /><small>nasa_mission.exe</small>
+            <span /><span /><span /><small>podcast_guest.exe</small>
           </div>
           <div className="touch-game__field" ref={fieldRef}>
             <div className="touch-game__safe-zone" aria-hidden="true" />
@@ -127,13 +127,13 @@ export function TouchMeGame() {
                   ref={buttonRef}
                   className="touch-game__button"
                   type="button"
-                  aria-label={`Catch the rocket. ${MAX_ESCAPES - escapes} playful escapes before you catch me.`}
+                  aria-label={`Catch the mic. ${MAX_ESCAPES - escapes} playful escapes before you catch me.`}
                   onPointerEnter={handlePointerEnter}
                   onClick={handleClick}
                   onKeyDown={handleKeyDown}
                 >
                   Catch me 😏
-                  <Rocket size={17} aria-hidden="true" />
+                  <Mic2 size={17} aria-hidden="true" />
                 </button>
               </motion.div>
             )}
@@ -150,7 +150,7 @@ export function TouchMeGame() {
                 >
                   <span className="touch-game__reveal-icon"><Sparkles size={24} aria-hidden="true" /></span>
                   <h3>Well… that was hot. 🔥</h3>
-                  <p>You’ve got skills. I’m curious what else you’re good at.</p>
+                  <p>Now that’s guest material. 😏</p>
                   <button className="button button--quiet" type="button" onClick={resetGame}>
                     <RotateCcw size={16} aria-hidden="true" />
                     again? 😈

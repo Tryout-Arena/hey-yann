@@ -5,7 +5,6 @@ import {
   Flame,
   Heart,
   MapPin,
-  MessageCircle,
   Sparkles,
   Star,
 } from 'lucide-react'
@@ -14,6 +13,7 @@ import { useMemo, useState } from 'react'
 import { inviteChoices } from '../data/yannData.js'
 import { whatsappReplyUrl } from '../data/whatsapp.js'
 import { MissionPass } from './MissionPass.jsx'
+import { WhatsAppIcon } from './WhatsAppIcon.jsx'
 import { SectionHeading } from './SectionHeading.jsx'
 
 const STORAGE_KEY = 'hey-yann-whatsapp-choice-v2'
@@ -124,12 +124,12 @@ export function HangoutInvite() {
           <aside className="comfort-note">
             <MapPin size={20} aria-hidden="true" />
             <p>
-              <strong>Hamilton, whenever you’re free.</strong> No rush. Just good chemistry.
+              <strong>Whenever you’re free.</strong> No rush.
             </p>
           </aside>
           <p className="choice-promise">
-            <MessageCircle size={15} aria-hidden="true" />
-            Pick an answer, then open WhatsApp to send your reply yourself.
+            <WhatsAppIcon size={17} />
+            Choose, then reply on WhatsApp.
           </p>
         </div>
 
@@ -160,8 +160,8 @@ export function HangoutInvite() {
           })}
         </div>
 
-        <div className="choice-response" aria-live="polite">
-          <AnimatePresence mode="wait">
+        <div className={`choice-response ${selectedChoice ? 'choice-response--active' : ''}`} aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
             {selectedChoice && (
               <motion.article
                 key={selectedChoice.id}
@@ -188,7 +188,7 @@ export function HangoutInvite() {
                   <span>{selectedChoice.status}</span>
                 </p>
                 <a className="button button--retry button--whatsapp" href={whatsappReplyUrl(selectedChoice.message)} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle size={17} aria-hidden="true" />
+                  <WhatsAppIcon size={22} />
                   Reply on WhatsApp
                 </a>
               </motion.article>

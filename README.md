@@ -1,6 +1,6 @@
 # Hey Yann
 
-Independent React + Vite interactive creative demo by Mahak Patel, adapted from his existing design and personalized around NASA, creativity and Yannka’s Expanded Universe.
+Independent React + Vite interactive creative demo by Mahak Patel, adapted from his existing design and personalized around creativity, podcasting and Yannka’s Expanded Universe.
 
 ## Run
 - npm ci
